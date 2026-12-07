@@ -57,7 +57,8 @@ test('config: valid JSON; exact identity, contact, links, scope, blocks, bio, av
   });
   assert.strictEqual(cfg.about.contactLabel, 'Email');
   assert.strictEqual(cfg.about.contactValue, 'agiprogrammer@gmail.com');
-  assert.deepStrictEqual(cfg.about.links[0], ['GitHub Profile', 'https://github.com/agiprogrammerch']);
+  assert.deepStrictEqual(cfg.about.links[0], ['Instagram', 'https://instagram.com/agi_programmer']);
+  assert.ok(cfg.about.links.some(([l, u]) => l === 'GitHub Profile' && u === 'https://github.com/agiprogrammerch'), 'GitHub Profile link missing');
   assert.strictEqual(cfg.about.scope.length, 4);
   const blockNames = cfg.about.blocks.map((b) => b[0]);
   assert.ok(blockNames.includes('Stack'), 'Stack block missing');
@@ -71,7 +72,7 @@ test('config: valid JSON; exact identity, contact, links, scope, blocks, bio, av
   const standard = cfg.about.blocks.find((b) => b[0] === 'Standard')[1];
   assert.ok(standard.includes('$0 paid APIs'), `Standard block: ${JSON.stringify(standard)}`);
   assert.ok(Array.isArray(cfg.about.bio) && cfg.about.bio.length >= 3 && cfg.about.bio.every((s) => typeof s === 'string' && s.trim().length > 0), 'bio must be >=3 non-empty strings');
-  assert.ok(/Class 11/.test(cfg.about.availability) && /2028/.test(cfg.about.availability), `availability: ${cfg.about.availability}`);
+  assert.ok(/Class 11/.test(cfg.about.availability) && /2029/.test(cfg.about.availability), `availability: ${cfg.about.availability}`);
 });
 
 test('projects: exactly four, slot/title order, urls, non-empty headline/desc/role, tags, captions', () => {

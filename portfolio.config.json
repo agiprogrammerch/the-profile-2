@@ -7,24 +7,25 @@
     "timezone": "Asia/Kolkata"
   },
   "about": {
-    "headline": "Local-first systems, built from scratch.",
+    "headline": "Arush Shakya — Local-first systems, built from scratch.",
     "intro": "Class 11 student in Agra, India — cybersecurity and DSP engineering, built from first principles.",
     "bio": [
-      "Class 11 (Physics, Chemistry, Mathematics, Computer Science) student in Agra, India, SilverZone Computer Science Olympiad gold medalist, targeting B.Tech Computer Science & Engineering in 2028.",
+      "Class 11 (Physics, Chemistry, Mathematics, Computer Science) student in Agra, India, SilverZone Computer Science Olympiad gold medalist, targeting B.Tech Computer Science & Engineering in 2029.",
       "I build systems from scratch out of necessity: paid cloud APIs were out of reach, and consumer \"free\" services trade privacy for telemetry. Every project runs 100% locally, stays fully auditable, and behaves deterministically.",
       "Engineering standard: $0 paid APIs, zero cloud deps, zero AI/ML, zero telemetry, under 1 GB peak RAM. Everything is profiled on everyday hardware — an Asus VivoBook X515EA (Intel Core i3-1115G4, 8 GB DDR4) running a thermally tuned Linux install held under 40°C sustained.",
       "Languages: English (CEFR C1), Hindi (native), Russian (CEFR A1), Japanese (JLPT N5). Smaller builds beyond the four showcased here: cyber-virtual-mouse and lan-drop."
     ],
-    "availability": "Class 11 student — targeting B.Tech CSE 2028; open to local-first, privacy-respecting open-source collaboration.",
+    "availability": "Class 11 student — targeting B.Tech CSE 2029; open to local-first, privacy-respecting open-source collaboration.",
     "contactLabel": "Email",
     "contactValue": "agiprogrammer@gmail.com",
     "links": [
+      ["Instagram", "https://instagram.com/agi_programmer"],
       ["GitHub Profile", "https://github.com/agiprogrammerch"]
     ],
     "scope": ["Cybersecurity", "DSP Engineering", "Local-First Systems", "Open Source"],
     "blocks": [
       ["Stack", ["Python", "TypeScript", "Bash", "Linux"]],
-      ["Experience", ["SilverZone CS Olympiad — Gold", "Class 11 PCM + CS", "B.Tech CSE target 2028"]],
+      ["Experience", ["SilverZone CS Olympiad — Gold", "Class 11 PCM + CS", "B.Tech CSE target 2029"]],
       ["Standard", ["$0 paid APIs", "Zero cloud deps", "Zero AI/ML", "Zero telemetry", "Under 1 GB peak RAM"]]
     ]
   },
