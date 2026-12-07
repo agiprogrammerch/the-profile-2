@@ -1,0 +1,77 @@
+{
+  "identity": {
+    "name": "Arush Shakya",
+    "roleTitle": "Cybersecurity & DSP Engineering Student",
+    "domain": "arush-shakya-2.vercel.app",
+    "location": "Agra, India",
+    "timezone": "Asia/Kolkata"
+  },
+  "about": {
+    "headline": "Local-first systems, built from scratch.",
+    "intro": "Class 11 student in Agra, India — cybersecurity and DSP engineering, built from first principles.",
+    "bio": [
+      "Class 11 (Physics, Chemistry, Mathematics, Computer Science) student in Agra, India, SilverZone Computer Science Olympiad gold medalist, targeting B.Tech Computer Science & Engineering in 2028.",
+      "I build systems from scratch out of necessity: paid cloud APIs were out of reach, and consumer \"free\" services trade privacy for telemetry. Every project runs 100% locally, stays fully auditable, and behaves deterministically.",
+      "Engineering standard: $0 paid APIs, zero cloud deps, zero AI/ML, zero telemetry, under 1 GB peak RAM. Everything is profiled on everyday hardware — an Asus VivoBook X515EA (Intel Core i3-1115G4, 8 GB DDR4) running a thermally tuned Linux install held under 40°C sustained.",
+      "Languages: English (CEFR C1), Hindi (native), Russian (CEFR A1), Japanese (JLPT N5). Smaller builds beyond the four showcased here: cyber-virtual-mouse and lan-drop."
+    ],
+    "availability": "Class 11 student — targeting B.Tech CSE 2028; open to local-first, privacy-respecting open-source collaboration.",
+    "contactLabel": "Email",
+    "contactValue": "agiprogrammer@gmail.com",
+    "links": [
+      ["GitHub Profile", "https://github.com/agiprogrammerch"]
+    ],
+    "scope": ["Cybersecurity", "DSP Engineering", "Local-First Systems", "Open Source"],
+    "blocks": [
+      ["Stack", ["Python", "TypeScript", "Bash", "Linux"]],
+      ["Experience", ["SilverZone CS Olympiad — Gold", "Class 11 PCM + CS", "B.Tech CSE target 2028"]],
+      ["Standard", ["$0 paid APIs", "Zero cloud deps", "Zero AI/ML", "Zero telemetry", "Under 1 GB peak RAM"]]
+    ]
+  },
+  "projects": [
+    {
+      "slot": "btq",
+      "title": "echobaud",
+      "kind": "Cybersecurity / DSP",
+      "headline": "Air-gapped acoustic modem: AES-256-GCM encrypted text and file transfer over speakers and mic.",
+      "desc": "Pure Python deterministic DSP modem — 4-FSK at 50 baud / 100 bps, chirp synchronization, Reed-Solomon RS(255,201), PBKDF2 at 100k iterations, peak RAM under 42 MB, ~4.9 bps. Reference hardware: Asus VivoBook X515EA (i3-1115G4, 8 GB DDR4).",
+      "role": "Creator & Maintainer",
+      "tags": ["Python", "DSP", "Air-gapped", "AES-256-GCM", "Reed-Solomon"],
+      "captions": ["Modem", "Spectrum"],
+      "url": "https://github.com/agiprogrammerch/echobaud"
+    },
+    {
+      "slot": "shield-tower",
+      "title": "phaseveil",
+      "kind": "Steganography",
+      "headline": "Phase-spectrum steganography, a network timing covert channel, and zero-ML steganalysis.",
+      "desc": "8-PSK phase coding over the 1000–6000 Hz band, AES-256-GCM, Reed-Solomon RS(255,191), plus a deterministic steganalysis engine with no machine learning. Peak RSS 111 MB, 136 passing tests.",
+      "role": "Creator",
+      "tags": ["Steganography", "8-PSK", "Covert channel", "AES-256-GCM"],
+      "captions": ["Phase", "Analysis"],
+      "url": "https://github.com/agiprogrammerch/phaseveil"
+    },
+    {
+      "slot": "bynar",
+      "title": "osint-center",
+      "kind": "OSINT dashboard",
+      "headline": "Browser OSINT dashboard: aircraft, earthquakes, disasters, maritime, attack telemetry, satellites, 6,832 live public cameras.",
+      "desc": "100% free, no API keys, no build step. Live public data only, fully auditable, and client-side.",
+      "role": "Creator",
+      "tags": ["OSINT", "JavaScript", "No API keys", "Live cameras"],
+      "captions": ["Dashboard", "Feeds"],
+      "url": "https://github.com/agiprogrammerch/osint-center"
+    },
+    {
+      "slot": "map",
+      "title": "tensorgate",
+      "kind": "Investigation platform",
+      "headline": "Case-scoped cybersecurity investigation and analysis platform v1.0.",
+      "desc": "Evidence with SHA-256 integrity, timeline, findings, IOCs, reporting, a read-only HTTP API, and eight specialist components. Python standard-library-only core, 1434 passing tests.",
+      "role": "Author",
+      "tags": ["Python", "Investigation", "IOCs", "Read-only API"],
+      "captions": ["Case", "Report"],
+      "url": "https://github.com/agiprogrammerch/tensorgate"
+    }
+  ]
+}

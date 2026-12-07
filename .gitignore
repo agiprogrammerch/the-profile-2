@@ -1,0 +1,10 @@
+node_modules/
+.vercel
+.DS_Store
+*.log
+
+# Kept local only — not published to this repository:
+README.md
+SPEC.md
+HANDOVER.md
+AI_PROMPT.md

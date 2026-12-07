@@ -1,0 +1,10 @@
+{
+  "name": "the-profile-2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "3D WebGL Atrium portfolio — static site, zero runtime dependencies (Arush Shakya).",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test tests/"
+  }
+}
