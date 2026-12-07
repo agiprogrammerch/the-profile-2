@@ -1,6 +1,6 @@
 import test from 'node:test';
 import * as assert from 'node:assert';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import http from 'node:http';
 import net from 'node:net';
@@ -116,14 +116,16 @@ test('analytics disabled: xo.start() comment-guarded, no live vercel-scripts URL
   const index = read('assets/index-D3k1s_9w.js');
   const about = read('assets/About-CHn09sC2.js');
 
-  const commentMarker = '/*xo.start() disabled: block @vercel/analytics script injection*/';
+  // Comment form that disables the analytics call. The call was the last operand of a comma
+  // expression (window.addEventListener(...), xo.start();), so it is replaced with `void 0;`
+  // to keep the statement syntactically valid.
+  assert.match(index, /void 0;\/\*xo\.start\(\) disabled:[^*]*\*\//, 'index bundle missing void 0 + disabled-comment patch');
 
   // (a) the repair marker is present in the index bundle
-  assert.ok(index.includes(commentMarker), 'index bundle missing xo.start() disabled marker');
+  assert.ok(/\/\*xo\.start\(\) disabled:/.test(index), 'index bundle missing xo.start() disabled marker');
 
-  // (b) no active xo.start( invocation: strip the disabled comment text, then zero 'xo.start('
-  //     must remain — every occurrence was inside the dead comment, never a live call.
-  const stripped = index.replace(commentMarker, '');
+  // (b) no active xo.start( invocation: strip disabled comments, then zero 'xo.start(' may remain
+  const stripped = index.replace(/\/\*xo\.start\(\) disabled:[^*]*\*\/\n?/g, '');
   assert.strictEqual((stripped.match(/xo\.start\(/g) || []).length, 0, 'active xo.start() invocation remains after comment stripped');
 
   // (c) the raw bundle references va.vercel-scripts.com exactly once, and it lies inside the
@@ -134,11 +136,23 @@ test('analytics disabled: xo.start() comment-guarded, no live vercel-scripts URL
   const urlIdx = index.indexOf('va.vercel-scripts.com');
   assert.ok(index.lastIndexOf('function ji(', urlIdx) !== -1, 'va.vercel-scripts.com reference is not inside dead builder ji()');
 
-  // (d) both bundles still pass node --check after the patch
+  // (d) both bundles still pass node --check in SCRIPT mode
   const indexCheck = spawnSync('node', ['--check', `${ROOT}/assets/index-D3k1s_9w.js`]);
   const aboutCheck = spawnSync('node', ['--check', `${ROOT}/assets/About-CHn09sC2.js`]);
   assert.strictEqual(indexCheck.status, 0, `index bundle node --check failed: ${indexCheck.stderr?.toString() ?? ''}`);
   assert.strictEqual(aboutCheck.status, 0, `About bundle node --check failed: ${aboutCheck.stderr?.toString() ?? ''}`);
+
+  // (e) MODULE-MODE parse gate. `node --check` on a .js parses in script mode, which missed a
+  // module-only syntax error that shipped a blank page once. Copy each bundle to a temp .mjs
+  // (excluded from commit) and parse it as an ES module — the stricter gate.
+  for (const bundle of ['index-D3k1s_9w.js', 'About-CHn09sC2.js']) {
+    const src = read(`assets/${bundle}`);
+    mkdirSync('/tmp/opencode', { recursive: true });
+    const tmp = `/tmp/opencode/modulecheck-${bundle}.mjs`;
+    writeFileSync(tmp, src);
+    const modCheck = spawnSync('node', ['--check', tmp]);
+    assert.strictEqual(modCheck.status, 0, `${bundle} fails ES-module parse (bundle would render a blank page): ${modCheck.stderr?.toString() ?? ''}`);
+  }
 });
 
 test('placeholder sweep: zero legacy tokens in in-scope files', () => {
