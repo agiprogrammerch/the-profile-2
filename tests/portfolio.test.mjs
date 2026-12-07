@@ -258,7 +258,11 @@ test('vercel.json valid: SPA rewrite /(.*) -> /index.html, cache headers for ass
   const bySource = Object.fromEntries(vercel.headers.map((h) => [h.source, h]));
   const assetsHeader = bySource['/assets/(.*)'];
   assert.ok(assetsHeader, 'missing /assets/(.*) cache header entry');
-  assert.ok(assetsHeader.headers.some((h) => h.key === 'Cache-Control' && /immutable/.test(h.value)), '/assets Cache-Control must advertise immutable');
+  // The bundle filenames are NOT content-hashed (apply-config.mjs rewrites them in place),
+  // so they must be revalidated on every load — an `immutable` long-cache made stale
+  // content stick for returning visitors.
+  assert.ok(assetsHeader.headers.some((h) => h.key === 'Cache-Control' && /must-revalidate/.test(h.value) && /max-age=0/.test(h.value)), '/assets Cache-Control must force revalidation (max-age=0, must-revalidate)');
+  assert.ok(!assetsHeader.headers.some((h) => h.key === 'Cache-Control' && /immutable/.test(h.value)), '/assets must not be cached immutable: filenames are not content-hashed');
   const mediaHeader = bySource['/(media|models|fonts)/(.*)'];
   assert.ok(mediaHeader, 'missing /(media|models|fonts)/(.*) cache header entry');
   assert.ok(mediaHeader.headers.some((h) => h.key === 'Cache-Control'), '/(media|models|fonts) Cache-Control missing');
